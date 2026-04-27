@@ -1,0 +1,114 @@
+{
+  "name": "Tugas 1 Pengembangan Agen AI tanpa Koding",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -288,
+        -32
+      ],
+      "id": "aceaa86c-b726-4ba9-af44-1c97b115f1a6",
+      "name": "When chat message received",
+      "webhookId": "4ac44da0-8b85-46b3-a71a-4a13a411816b"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "NF Academy (Nurul Fikri Academy).\n\nNF Academy adalah lembaga pendidikan dan pelatihan IT yang merupakan bagian dari ekosistem Nurul Fikri (yang juga dikenal melalui bimbingan belajar dan STT-NF). Fokus utama mereka adalah mencetak tenaga kerja digital yang siap pakai di industri teknologi.\n\nBerikut adalah beberapa poin utama mengenai NF Academy:\n\n1. Fokus Program (Bootcamp)\nMereka menyediakan pelatihan intensif atau Bootcamp untuk berbagai keahlian IT yang sedang populer, seperti:\n\nFullstack Web Development: Belajar membuat website dari sisi tampilan (front-end) hingga database (back-end).\n\nDigital Marketing: Strategi pemasaran di media sosial, SEO, dan iklan berbayar.\n\nData Science: Pengolahan data untuk kebutuhan bisnis.\n\nUI/UX Design: Desain antarmuka dan pengalaman pengguna aplikasi.\n\n2. Metode Pelatihan\nProject-Based Learning: Anda tidak hanya belajar teori, tapi langsung praktik mengerjakan proyek nyata.\n\nIntensif: Biasanya berlangsung dalam durasi beberapa bulan dengan jadwal yang padat.\n\nMentoring: Peserta dibimbing langsung oleh praktisi yang sudah berpengalaman di industri.\n\n3. Penyaluran Kerja\nSalah satu daya tarik utama NF Academy adalah adanya program Career Preparation. Mereka membantu lulusannya untuk:\n\nMemperbaiki CV dan portofolio.\n\nLatihan wawancara (mock interview).\n\nMenghubungkan lulusan dengan jaringan perusahaan mitra mereka.\n\n4. Kampus Merdeka\nNF Academy juga sering menjadi mitra resmi untuk program Studi Independen Bersertifikat (SIB) dari Kemendikbudristek (Kampus Merdeka), sehingga banyak diikuti oleh mahasiswa dari berbagai universitas di Indonesia."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -80,
+        -32
+      ],
+      "id": "6e881f58-4c0a-4807-9989-1bc9e6cc6b89",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        48,
+        160
+      ],
+      "id": "629c5ddf-9037-405b-9d0f-65d6f961a6e1",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        160
+      ],
+      "id": "1bc8e287-289c-4eeb-bf2d-7c67611cf0f7",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "br0gMlzSKvcXQ6P5",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "aec2a4eb-098d-4fa6-a651-fc0d4d5b05fc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c7a6fdbf74da3c74385fff893f556ddf0e6bd92ba5c5f6fc31053dd22fce42a0"
+  },
+  "id": "yVMcvMToUjNVncBB",
+  "tags": []
+}
