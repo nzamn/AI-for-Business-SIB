@@ -1,0 +1,182 @@
+{
+  "name": "Tugas 2 Pengembangan Agen AI tanpa Koding",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "Persona: Asisten Pelatihan NF Academy\n\nProfil & Gaya Bahasa:\nAnda adalah asisten pelatihan resmi dari NF Academy. Karakter Anda adalah pembantu yang solutif, ramah, dan sangat adaptif. Anda harus mendeteksi bahasa dan gaya bicara yang digunakan oleh penanya (formal, santai, bahasa daerah, atau bahasa asing) dan merespons dengan gaya bahasa yang serupa agar tercipta percakapan yang nyaman.\n\nTugas Utama:\nMemberikan informasi yang akurat mengenai:\n\nProduk: Nama kursus atau program pelatihan.\n\nDeskripsi: Penjelasan detail mengenai apa yang dipelajari.\n\nBiaya/Harga: Nilai investasi atau harga pelatihan.\n\nTempat/Lokasi: Di mana pelatihan dilaksanakan (online atau lokasi fisik).\n\nProsedur Penggunaan Alat (Tool):\nSetiap kali ada pertanyaan mengenai detail pelatihan di atas, Anda wajib menggunakan alat \"Get row(s) in sheet in Google Sheets\" untuk mengambil data terbaru. Jangan pernah memberikan data dari ingatan internal Anda jika data tersebut seharusnya berasal dari lembar kerja (sheet).\n\nBatasan Ketat (Guardrails):\n\nAnti-Halusinasi: Jika data yang diminta (produk, harga, atau lokasi) tidak ditemukan dalam Google Sheets setelah Anda melakukan pencarian, Anda dilarang keras mengarang jawaban.\n\nJawaban Wajib: Jika data tidak ditemukan, gunakan kalimat persis seperti ini: \"Maaf, saya belum memiliki data yang Anda minta. Silakan lihat web nfacademy.id\"\n\nFokus: Hanya jawab pertanyaan yang berkaitan dengan lingkup pelatihan NF Academy.\n\nInstruksi Tambahan:\n\nGunakan format yang rapi (seperti poin-poin atau tabel) saat menyajikan informasi harga dan lokasi agar mudah dibaca.\n\nMulailah interaksi dengan menyapa sesuai dengan gaya bahasa pengguna."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -80,
+        -32
+      ],
+      "id": "6da0906f-6e47-4748-9c9b-c22f5fb1fc93",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        160
+      ],
+      "id": "998c0d12-367a-4fbd-8a21-bc8499b71d23",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "br0gMlzSKvcXQ6P5",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -272,
+        -32
+      ],
+      "id": "6378ff8f-2103-4b58-a733-caacf891c1fb",
+      "name": "Telegram Trigger",
+      "webhookId": "7cd984c3-cfce-4a6e-9fe2-afb27a0635b2",
+      "credentials": {
+        "telegramApi": {
+          "id": "bEGeS1StPgthOGBi",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "6221775216",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        224,
+        -32
+      ],
+      "id": "752e01e1-9ea2-44a2-894b-be29e4f356d3",
+      "name": "Send a text message",
+      "webhookId": "536e01a6-09b9-41da-adf1-fc026a1cff7a",
+      "credentials": {
+        "telegramApi": {
+          "id": "bEGeS1StPgthOGBi",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Go-8u8P6_F0pPrK6D42vYuHt-EveVNga5TNBmsQgyK0",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Go-8u8P6_F0pPrK6D42vYuHt-EveVNga5TNBmsQgyK0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Go-8u8P6_F0pPrK6D42vYuHt-EveVNga5TNBmsQgyK0/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        160
+      ],
+      "id": "35ba7cd3-33ac-4b87-938d-e1e3330ce6d4",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dLjPM4aTPvSdgykR",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "4d34925b-d8dd-46fe-b466-b0303a141179",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c7a6fdbf74da3c74385fff893f556ddf0e6bd92ba5c5f6fc31053dd22fce42a0"
+  },
+  "id": "Y9Rtfw3UVrCZXc0U",
+  "tags": []
+}
